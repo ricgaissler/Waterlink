@@ -1,0 +1,85 @@
+.empty {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--status-ok);
+  font-size: 0.88rem;
+  padding: 12px 0;
+}
+
+.empty span {
+  font-size: 1.1rem;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+.alert {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-8px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.alert.warn {
+  background: rgba(245, 166, 35, 0.08);
+  border-color: rgba(245, 166, 35, 0.25);
+}
+
+.alert.danger {
+  background: rgba(255, 69, 97, 0.1);
+  border-color: rgba(255, 69, 97, 0.3);
+}
+
+.alertIcon {
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.alert.warn .alertIcon  { color: var(--status-warn); }
+.alert.danger .alertIcon { color: var(--status-danger); }
+
+.alertBody {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.alertTitle {
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--text-primary);
+}
+
+.alertMsg {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.dismiss {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 1.2rem;
+  line-height: 1;
+  padding: 0 4px;
+  transition: color 0.2s;
+}
+
+.dismiss:hover {
+  color: var(--text-primary);
+}
